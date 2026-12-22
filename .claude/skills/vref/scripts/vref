@@ -1,0 +1,5 @@
+#!/bin/sh
+HERE="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+PY="${VREF_HOME:-$HOME/.cache/vref}/venv/bin/python"
+[ -x "$PY" ] || { echo "vref is not set up yet: run $HERE/setup.sh" >&2; exit 1; }
+exec "$PY" "$HERE/vref.py" "$@"

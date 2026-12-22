@@ -1,0 +1,7 @@
+yt-dlp[default]
+deno
+sherpa-onnx
+numpy
+scenedetect
+opencv-python-headless
+pillow
