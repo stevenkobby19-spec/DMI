@@ -97,7 +97,7 @@ MASK = frame_mask() if L["frame"] else 1.0
 def load(s):
     """The shot's frames, filled to the canvas."""
     n = s["frames"]; sp = s.get("speed", 1); fx, fy = s.get("focus", [.5, .5])
-    vf = (f"setpts=(PTS-STARTPTS)/{sp},fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
+    vf = (s["fix"] + "," if s.get("fix") else "") + (f"setpts=(PTS-STARTPTS)/{sp},fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
           f"crop={W}:{H}:(iw-ow)*{fx}:(ih-oh)*{fy},setsar=1")
     r = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(s.get("in", 0)), "-t", f"{(n + 2) / FPS * sp:.4f}", "-i", path(s["clip"]), "-an", "-vf", vf,
                         "-frames:v", str(n), "-pix_fmt", "bgr24", "-f", "rawvideo", "-"], capture_output=True)

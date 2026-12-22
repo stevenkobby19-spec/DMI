@@ -44,6 +44,7 @@ Paths are relative to `edit.json`. `at` is film seconds, `in` is source seconds.
 | `speed` | 0.5 is half speed; only smooth if the clip was shot at 50/60 fps or more |
 | `push` | slow zoom in percent across the shot: 3 in, -3 out. Use on static clips only |
 | `focus` | `[x, y]` 0-1, which part survives a crop. For vertical output set `size` to `[1080,1920]` |
+| `fix` | ffmpeg video filter run first on this shot, to correct flat log footage or a color cast before the style's grade |
 | `start` | `"whip"` (one smeared frame) or `"dissolve"` (8 frames); leave out for a hard cut |
 | `end` | `"fade"` to black. Use before the studio card and the end card |
 | `credit` | small vendor name, bottom left |
